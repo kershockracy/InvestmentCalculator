@@ -1,11 +1,26 @@
 import Header from "./components/Header";
 import UserInput from "./components/UserInput.jsx";
+import { useState } from "react";
 
 function App() {
+  const [userInput, setUserInput] = useState({
+    initialInvestment: 10000,
+    annualInvestment: 300,
+    expectedReturn: 5.5,
+    duration: 12,
+
+  });
+  function handleChange(inputIdentifier, newValue) {
+    setUserInput((prevInput) => {
+      const updatedInput = { ...prevInput };
+      updatedInput[inputIdentifier] = newValue * 1;
+      return updatedInput;
+    });
+  }
   return (
     <>
       <Header />
-      <UserInput />
+      <UserInput userInput={userInput} onChange={handleChange}/>
     </>
   );
 }
