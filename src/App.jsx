@@ -19,16 +19,24 @@ function App() {
       return updatedInput;
     });
   }
-  const results = calculateInvestmentResults(userInput);
+  const inputisValid = userInput.duration >= 1;
+  const results =  inputisValid
+    ? calculateInvestmentResults(userInput) : [];
   return (
     <>
       <Header />
       <UserInput userInput={userInput} onChange={handleChange}/>
-    
+    {inputisValid ? (
+      
     <Results
     results={results}
-    initialInvestment={userInput.initialInvestment}
+    initialInvestment={userInput.initialInvestment} 
     />
+  ) : (
+      <p className="center">Duration must be at least one year!</p>
+    )}
+    
+
     </>
   );
 }
