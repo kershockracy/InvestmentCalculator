@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import UserInput from "./components/UserInput.jsx";
 import { useState } from "react";
+import { calculateInvestmentResults } from "./util/investment.js";
 
 function App() {
   const [userInput, setUserInput] = useState({
@@ -17,6 +18,7 @@ function App() {
       return updatedInput;
     });
   }
+  const results = calculateInvestmentResults(userInput);
   return (
     <>
       <Header />
